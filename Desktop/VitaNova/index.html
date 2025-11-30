@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitaNova - Level Up Your Life</title>
+  <style>
+    :root {
+      --color-principal: #00d5ff;       /* AQUA brillante */
+      --color-secundario: #05b7c8;      /* AQUA oscuro */
+      --color-fondo: #e7fbff;           /* Azul aqua muy claro */
+      --color-texto: #083344;           /* Azul profundo */
+      --color-texto-suave: #0e5a6a;     /* Azul suave */
+      --blanco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ---------- HERO ---------- */
+    header.hero {
+      background: linear-gradient(135deg, #0d5b6f, #0aa9c3);
+      color: var(--blanco);
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-inner {
+      display: block;
+      text-align: center;
+    }
+
+    .hero-avatar {
+      max-width: 380px;
+      margin: 0 auto 1.5rem;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 89, 95, 0.4);
+    }
+
+    .hero-title {
+      font-size: 2.6rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #e0fbff;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text {
+      max-width: 620px;
+      margin: 0.5rem auto 1.5rem;
+      color: #dffcff;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      background: var(--color-secundario);
+      color: var(--blanco);
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 25px rgba(7, 129, 145, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      background: #009ab1;
+      box-shadow: 0 14px 30px rgba(7, 129, 145, 0.55);
+    }
+
+    /* ---------- SECCIONES ---------- */
+    main {
+      padding: 3rem 0 4rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-texto-suave);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-text {
+      max-width: 780px;
+      color: var(--color-texto-suave);
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 35px rgba(0, 89, 95, 0.12);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .card img {
+      border-radius: 12px;
+      margin: 0 auto 0.9rem;
+      max-width: 70%;
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      color: var(--color-texto-suave);
+      text-align: left;
+    }
+
+    /* Imágenes específicas más pequeñas */
+    img[src*="EN LA CIMA"] {
+      max-width: 45% !important;
+    }
+
+    img[src*="Graident Ai Robot"] {
+      max-width: 40% !important;
+    }
+
+    /* ---------- SECCIONES DOBLES EN CUADRO BLANCO ---------- */
+    .card-double {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 1.8rem 1.5rem 1.4rem;
+      box-shadow: 0 12px 35px rgba(0, 89, 95, 0.12);
+      margin-top: 1rem;
+    }
+
+    .double-images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+    }
+
+    .double-images figure {
+      max-width: 420px;
+    }
+
+    .double-images img {
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .double-images figcaption {
+      font-size: 0.9rem;
+      color: var(--color-texto-suave);
+      margin-top: 0.5rem;
+      text-align: left;
+    }
+
+    /* ---------- CTA FINAL ---------- */
+    .cta {
+      text-align: center;
+      padding: 2.6rem 1.5rem 2.3rem;
+      background: linear-gradient(135deg, #0aa9c3, #0d5b6f);
+      color: var(--blanco);
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0, 89, 95, 0.4);
+    }
+
+    .cta-title {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-text {
+      max-width: 680px;
+      margin: 0 auto 1.2rem;
+      color: #dffcff;
+    }
+
+    .cta-actions {
+      margin: 1.2rem auto 0.8rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cta-actions .hero-btn {
+      font-size: 1rem;
+      padding: 0.95rem 2.4rem;
+    }
+
+    .cta small {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      color: #c6f9ff;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--color-texto-suave);
+      padding: 1.2rem 0 1.5rem;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (min-width: 768px) {
+      .hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+        gap: 2.5rem;
+        align-items: center;
+        text-align: left;
+      }
+
+      .hero-avatar {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-avatar">
+        <img src="img/Avatar.png" alt="Avatar heroico de VitaNova, mujer fuerte y disciplinada en un entorno tipo videojuego">
+      </div>
+      <div>
+        <p class="hero-subtitle">PRODUCTO INTEGRADOR</p>
+        <h1 class="hero-title">VITANOVA</h1>
+        <p class="hero-text">
+          VitaNova es una plataforma digital que convierte tu vida en un videojuego: 
+          con misiones, niveles y recompensas que te ayudan a construir disciplina,
+          claridad mental y resultados reales.
+        </p>
+        <a href="#cta" class="hero-btn">Entrar al juego</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- 1. ¿Qué es VitaNova? -->
+      <section id="que-es">
+        <h2 class="section-title">¿Qué es VitaNova?</h2>
+        <p class="section-subtitle">Vida gamificada · Crecimiento integral</p>
+        <div class="card">
+          <img src="img/CADENA ORIGAMI PERSONAS.jpg" alt="Manos sosteniendo figuras de papel de colores alrededor del mundo, representando comunidad y conexión">
+          <p class="card-text">
+            VitaNova integra herramientas de desarrollo personal, gestión de hábitos 
+            y reflexión diaria en un solo entorno visual. La metáfora del videojuego 
+            permite que cada meta se convierta en una misión, cada día en un nivel 
+            y cada avance en una recompensa.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Coach inteligente (IA) -->
+      <section id="ia">
+        <h2 class="section-title">Tu coach inteligente</h2>
+        <p class="section-subtitle">Inteligencia artificial a tu servicio</p>
+        <div class="card">
+          <img src="img/Graident Ai Robot.jpg" alt="Robot de inteligencia artificial amigable con expresión sonriente">
+          <h3 class="card-title">Acompañamiento 24/7</h3>
+          <p class="card-text">
+            El asistente de IA de VitaNova envía recordatorios, retos diarios y 
+            mensajes motivacionales personalizados. Su objetivo es ayudarte a 
+            mantener el enfoque, la consistencia y el compromiso con tus metas.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Tablero de progreso -->
+      <section id="tablero">
+        <h2 class="section-title">Tu tablero de progreso</h2>
+        <p class="section-subtitle">Datos claros para decisiones claras</p>
+        <div class="card">
+          <img src="img/panel de datos animado.jpg" alt="Panel de datos con gráficas, estadísticas y robot gestionando información">
+          <h3 class="card-title">Visualiza tu vida como un mapa de juego</h3>
+          <p class="card-text">
+            El tablero principal muestra tus hábitos, niveles de energía, misiones 
+            completadas y rachas activas. Esta vista te permite tomar decisiones 
+            basadas en datos y no solo en intención o motivación momentánea.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Metas y logros -->
+      <section id="metas">
+        <h2 class="section-title">Metas y logros</h2>
+        <p class="section-subtitle">De los pendientes a la cima</p>
+        <div class="card">
+          <img src="img/EN LA CIMA.jpg" alt="Persona de pie en la cima de una montaña levantando un bastón en señal de triunfo">
+          <h3 class="card-title">Cada misión te acerca a tu propia cima</h3>
+          <p class="card-text">
+            VitaNova transforma tus objetivos en misiones concretas con pasos 
+            claros, tiempos definidos y recompensas simbólicas. De esta forma, 
+            el progreso se vuelve visible, alcanzable y motivador día a día.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. Cuerpo físico (doble imagen en tarjeta blanca) -->
+      <section id="cuerpo">
+        <h2 class="section-title">Cuerpo en movimiento</h2>
+        <p class="section-subtitle">Fuerza, disciplina y energía</p>
+        <p class="section-text">
+          El área física de VitaNova integra tus rutinas de ejercicio, entrenamientos 
+          y hábitos saludables como parte del mismo tablero de juego.
+        </p>
+
+        <div class="card card-double">
+          <div class="double-images">
+            <figure>
+              <img src="img/calentamiento correr.jpg" alt="Grupo de personas realizando calentamiento previo a correr al aire libre">
+              <figcaption>Sesiones grupales y retos comunitarios para mantener la motivación.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/ESTIRAMIENTO MUJER.jpg" alt="Mujer deportista estirando el brazo en un gimnasio luminoso">
+              <figcaption>Entrenamientos individuales para construir fuerza y disciplina personal.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Mente y emociones (doble imagen en tarjeta blanca) -->
+      <section id="mente">
+        <h2 class="section-title">Mente y emociones</h2>
+        <p class="section-subtitle">De la frustración a la claridad</p>
+        <p class="section-text">
+          La dimensión mental de VitaNova ofrece espacios para reconocer emociones,
+          ordenar ideas y tomar decisiones conscientes.
+        </p>
+
+        <div class="card card-double">
+          <div class="double-images">
+            <figure>
+              <img src="img/JOVEN ABURRIDO.jpg" alt="Joven frente a una computadora, pensativo y desmotivado">
+              <figcaption>El punto de partida: saturación, distracción y falta de rumbo.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/LECTURA.jpg" alt="Persona leyendo un libro, concentrada y tranquila">
+              <figcaption>La transformación: enfoque, reflexión y conexión con lo verdaderamente importante.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Aprendizaje y sabiduría -->
+      <section id="aprendizaje">
+        <h2 class="section-title">Aprendizaje y sabiduría</h2>
+        <p class="section-subtitle">Cada día, una lección</p>
+        <div class="card">
+          <img src="img/seleccionar libro.jpg" alt="Persona eligiendo un libro de un estante lleno de títulos diversos">
+          <p class="card-text">
+            VitaNova permite registrar lecturas, cursos y notas clave como 
+            parte de tu progreso. Así, cada contenido se convierte en una 
+            pieza de experiencia aplicable a tu vida diaria.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. Conexión constante -->
+      <section id="conexion">
+        <h2 class="section-title">Siempre contigo</h2>
+        <p class="section-subtitle">VitaNova en tu bolsillo</p>
+        <div class="card">
+          <img src="img/mensajes de texto.jpg" alt="Mujer revisando su teléfono celular en un entorno urbano">
+          <p class="card-text">
+            A través de notificaciones y recordatorios discretos, VitaNova 
+            te acompaña durante el día: en el trabajo, en casa o mientras 
+            te mueves por la ciudad. Tu tablero de vida estará siempre a 
+            un mensaje de distancia.
+          </p>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section id="cta">
+        <div class="cta">
+          <h2 class="cta-title">No descubres quién eres, lo decides.</h2>
+          <p class="cta-text">
+            Accede a la plantilla y que comience la aventura. Recuerda: lo que no se mide no se puede mejorar.
+          </p>
+          <p class="cta-text">
+            Haz clic en el siguiente botón
+          </p>
+
+          <div class="cta-actions">
+            <a 
+              href="https://www.notion.so/VitaNova-Producto-integrador-2bb92b7dde9f8184a3e4e6215799d6b8?source=copy_link" 
+              class="hero-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Plantilla VitaNova
+            </a>
+          </div>
+
+          <small>Producto integrador · Optimización de medios digitales para la Web: Imágenes gráficas.</small>
+          <small>Alumna: Ana Lilia de León Romo · Asesora: Paulina Ramírez Ramírez.</small> 
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    VitaNova · LDSW · UdeG VIRTUAL
+  </footer>
+
+</body>
+</html>
